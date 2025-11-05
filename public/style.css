@@ -1,0 +1,508 @@
+/* ============================================
+    PANEL DE ADMINISTRACIÓN - GESTIÓN DE PRODUCTOS
+    ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de colores */
+    --color-principal: #2d5016; /* Verde oscuro (Encabezado) */
+    --color-secundario: #3d6625; /* Verde más claro */
+    --color-texto: #2c3e20; /* Texto oscuro */
+    --color-fondo: #f0f4ed; /* Fondo claro */
+    --color-claro: #ffffff; /* Blanco */
+    --color-acento-verde: #38a169; /* Verde de éxito */
+    --color-acento-azul: #3182ce; /* Azul para editar */
+    --color-acento-rojo: #c53030; /* Rojo para eliminar */
+    --color-suave: #d0d9cc; /* Gris/Verde suave para bordes */
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+}
+
+/* ============================================
+    ENCABEZADO ADMIN - (Estilo moderno y profundo)
+    ============================================ */
+.encabezado {
+    background: var(--color-principal);
+    color: var(--color-claro);
+    padding: 30px 0; /* Más relleno vertical */
+    box-shadow: 0 6px 25px rgba(45, 80, 22, 0.4); /* Sombra más pronunciada */
+}
+
+.contenedor-encabezado {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nombre-panaderia {
+    font-size: 2.4rem;
+    font-weight: 800; /* Más audaz */
+    line-height: 1;
+}
+
+.nombre-panaderia span {
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+    opacity: 0.8;
+    color: #d4e8c8;
+    font-weight: 500;
+}
+
+.navegacion-admin {
+    display: flex;
+    gap: 12px;
+}
+
+.boton-nav {
+    /* Estilo de botón más limpio y con efecto "pressed" */
+    background: transparent;
+    color: var(--color-claro);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px; /* Bordes más sutiles */
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease-out;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.1); /* Overlay de luz */
+    transition: transform 0.2s ease-out;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.boton-nav:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.boton-nav:hover::before {
+    transform: scaleX(1);
+}
+
+.boton-nav:active {
+    transform: translateY(0);
+    box-shadow: none;
+    background: rgba(0, 0, 0, 0.1); /* Efecto de presión */
+}
+
+/* ============================================
+    CONTENEDOR PRINCIPAL
+    ============================================ */
+.contenedor-principal {
+    max-width: 1400px;
+    margin: 60px auto; /* Más espacio */
+    padding: 0 30px;
+}
+
+.titulo-seccion {
+    font-size: 2.2rem;
+    color: var(--color-principal);
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800; /* Más audaz */
+    border-bottom: 3px solid var(--color-suave); /* Línea de separación sutil */
+    padding-bottom: 10px;
+}
+
+.boton-agregar {
+    /* Diseño de botón tipo "Soft Neumorphism" */
+    background: var(--color-fondo);
+    color: var(--color-acento-verde);
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        5px 5px 10px #e1e6e0,
+        -5px -5px 10px var(--color-claro);
+}
+
+.boton-agregar:hover {
+    color: var(--color-claro);
+    background: var(--color-acento-verde);
+    box-shadow: 
+        0 4px 15px rgba(56, 161, 105, 0.5),
+        -1px -1px 3px rgba(255, 255, 255, 0.1) inset; /* Sombra sutil interna */
+    transform: translateY(-1px);
+}
+
+.boton-agregar:active {
+    box-shadow: 
+        inset 3px 3px 6px #e1e6e0,
+        inset -3px -3px 6px var(--color-claro); /* Efecto de hundimiento */
+    transform: none;
+    color: var(--color-claro);
+    background: var(--color-acento-verde);
+}
+
+/* ============================================
+    TABLA DE PRODUCTOS - (Estilo de tarjeta elevada)
+    ============================================ */
+.tabla-panes {
+    background: var(--color-claro);
+    border-radius: 20px; /* Más redondeado */
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(45, 80, 22, 0.1); /* Sombra más difusa */
+    border: 1px solid #e0e5df; /* Borde suave */
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: separate; /* Permite que la tabla use el border-radius del contenedor */
+    border-spacing: 0;
+}
+
+.tabla thead {
+    background: linear-gradient(90deg, #e8f7e2 0%, #c8e6ba 100%); /* Degradado suave */
+}
+
+.tabla th {
+    padding: 20px 24px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--color-principal);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid #b8d9a8; /* Separación más marcada en el header */
+}
+
+.tabla td {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e0e5df; /* Borde más sutil */
+    color: var(--color-texto);
+    font-weight: 500;
+}
+
+.tabla tbody tr:hover {
+    background: #f8fdf5;
+    transition: background 0.2s ease-in-out;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+    ACCIONES DE TABLA
+    ============================================ */
+.columna-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.editarProducto,
+.eliminarProducto {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.editarProducto {
+    background: var(--color-acento-azul);
+    color: var(--color-claro);
+}
+
+.editarProducto:hover {
+    background: #4299e1;
+    transform: scale(1.05); /* Ligeramente más grande */
+    box-shadow: 0 4px 12px rgba(49, 130, 206, 0.5);
+}
+
+.eliminarProducto {
+    background: var(--color-acento-rojo);
+    color: var(--color-claro);
+}
+
+.eliminarProducto:hover {
+    background: #e53e3e;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(197, 48, 48, 0.5);
+}
+
+/* ============================================
+    MODAL - (Efecto de elevación y desenfoque)
+    ============================================ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(45, 80, 22, 0.5); /* Opacidad reducida */
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px); /* Desenfoque más fuerte */
+}
+
+.modal.activo {
+    display: flex;
+}
+
+.contenido-modal {
+    background: var(--color-claro);
+    padding: 40px; /* Más relleno */
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px; /* Más ancho */
+    box-shadow: 0 10px 40px rgba(45, 80, 22, 0.5); /* Sombra más dramática */
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.modal.activo .contenido-modal {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.titulo-modal {
+    font-size: 2rem;
+    color: var(--color-principal);
+    margin-bottom: 30px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ============================================
+    FORMULARIO DEL MODAL - (Estilo de campo moderno)
+    ============================================ */
+.formulario-pan {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.etiqueta-campo {
+    font-weight: 600;
+    color: var(--color-principal); /* Etiqueta más visible */
+    font-size: 1rem;
+}
+
+.campo-texto,
+.campo-numero,
+.campo-textarea {
+    padding: 14px 16px; /* Más cómodo */
+    border: 1px solid var(--color-suave);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+    background: #fcfcfc;
+}
+
+.campo-texto:focus,
+.campo-numero:focus,
+.campo-textarea:focus {
+    outline: none;
+    border-color: var(--color-acento-verde);
+    background: var(--color-claro);
+    box-shadow: 0 0 0 4px rgba(56, 161, 105, 0.2); /* Sombra de foco más suave */
+}
+
+.campo-textarea {
+    min-height: 120px;
+}
+
+.campo-archivo {
+    padding: 18px;
+    border: 2px dashed var(--color-principal); /* Borde más fuerte */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f8fdf5;
+    text-align: center;
+    color: var(--color-principal);
+    font-weight: 600;
+}
+
+.campo-archivo:hover {
+    border-color: var(--color-acento-verde);
+    background: #f4fcf2;
+}
+
+/* ============================================
+    BOTONES DEL MODAL
+    ============================================ */
+.botones-modal {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+/* Reutilizando el estilo moderno del botón principal */
+.boton-guardar,
+.boton-editar,
+.boton-eliminar,
+.boton-cancelar {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.boton-guardar {
+    background: var(--color-acento-verde);
+    color: var(--color-claro);
+}
+
+.boton-guardar:hover {
+    background: #2f855a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(56, 161, 105, 0.6);
+}
+
+.boton-editar {
+    background: var(--color-acento-azul);
+    color: var(--color-claro);
+}
+
+.boton-editar:hover {
+    background: #2c5282;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(49, 130, 206, 0.6);
+}
+
+.boton-cancelar {
+    background: var(--color-suave);
+    color: var(--color-texto);
+    box-shadow: none;
+}
+
+.boton-cancelar:hover {
+    background: #b0beb5;
+    color: var(--color-claro);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.boton-eliminar {
+    background: var(--color-acento-rojo);
+    color: var(--color-claro);
+}
+
+.boton-eliminar:hover {
+    background: #a02020;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(197, 48, 48, 0.6);
+}
+
+/* ============================================
+    BADGE DE PRECIO
+    ============================================ */
+.precio {
+    color: var(--color-acento-verde);
+    font-weight: 800; /* Más destacado */
+    font-size: 1.1rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: #e6f6ed; /* Fondo suave para el badge */
+    display: inline-block;
+}
+
+/* ============================================
+    RESPONSIVE
+    ============================================ */
+@media (max-width: 900px) { /* Cambié el breakpoint a 900px para tabletas */
+    .contenedor-principal {
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .contenedor-encabezado {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 20px;
+    }
+
+    .navegacion-admin {
+        flex-direction: row;
+        flex-wrap: wrap; /* Permite que los botones se envuelvan */
+        justify-content: center;
+        width: 100%;
+    }
+
+    .boton-nav {
+        flex-grow: 1; /* Para que ocupen el espacio disponible */
+        text-align: center;
+    }
+
+    .titulo-seccion {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        font-size: 1.8rem;
+    }
+
+    .tabla-panes {
+        overflow-x: auto;
+        border-radius: 12px;
+    }
+
+    .tabla {
+        min-width: 800px; /* Asegura que la tabla no se rompa */
+    }
+
+    .columna-acciones {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .contenido-modal {
+        padding: 30px;
+    }
+
+    .botones-modal {
+        flex-direction: column;
+    }
+}
